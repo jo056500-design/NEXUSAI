@@ -3,6 +3,7 @@
 import { ArrowRight, Sparkles, Zap, Shield, TrendingUp, Check, Star } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import Image from "next/image"
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
             </div>
             <div className="hidden md:flex items-center gap-8">
               <a href="#features" className="text-slate-300 hover:text-white transition-colors">Recursos</a>
+              <a href="#portfolio" className="text-slate-300 hover:text-white transition-colors">Portfólio</a>
               <a href="#pricing" className="text-slate-300 hover:text-white transition-colors">Preços</a>
               <a href="#testimonials" className="text-slate-300 hover:text-white transition-colors">Depoimentos</a>
               <Button variant="outline" className="border-slate-700 text-white hover:bg-slate-800">
@@ -132,8 +134,81 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Portfolio/Examples Section */}
+      <section id="portfolio" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
+              Exemplos de Trabalho
+            </h2>
+            <p className="text-xl text-slate-400 max-w-2xl mx-auto">
+              Veja como nossa IA está transformando negócios reais
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                title: "Dashboard Analytics",
+                category: "Business Intelligence",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop"
+              },
+              {
+                title: "Chatbot Inteligente",
+                category: "Atendimento ao Cliente",
+                image: "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800&h=600&fit=crop"
+              },
+              {
+                title: "Análise Preditiva",
+                category: "Machine Learning",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop"
+              },
+              {
+                title: "Automação de Processos",
+                category: "RPA & IA",
+                image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&h=600&fit=crop"
+              },
+              {
+                title: "Reconhecimento de Imagem",
+                category: "Computer Vision",
+                image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&h=600&fit=crop"
+              },
+              {
+                title: "Processamento de Linguagem",
+                category: "NLP",
+                image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&h=600&fit=crop"
+              }
+            ].map((project, index) => (
+              <Card key={index} className="bg-slate-800/50 border-slate-700 overflow-hidden group hover:border-cyan-500/50 transition-all duration-300">
+                <div className="relative h-64 overflow-hidden">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <span className="inline-block px-3 py-1 bg-cyan-500/20 border border-cyan-500/50 rounded-full text-cyan-400 text-xs font-semibold mb-2">
+                      {project.category}
+                    </span>
+                    <h3 className="text-xl font-bold text-white">{project.title}</h3>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <Button variant="outline" className="w-full border-slate-700 text-white hover:bg-slate-700 group-hover:border-cyan-500/50">
+                    Ver Detalhes
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Pricing Section */}
-      <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8">
+      <section id="pricing" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
@@ -215,7 +290,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
+      <section id="testimonials" className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
@@ -262,7 +337,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50">
         <div className="max-w-4xl mx-auto text-center">
           <div className="bg-gradient-to-r from-cyan-500/10 to-blue-600/10 border border-cyan-500/20 rounded-2xl p-12">
             <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
